@@ -3,7 +3,7 @@ FROM node:16 AS build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm install -g npm@10.9.0 && npm install
 
 COPY . .
 
