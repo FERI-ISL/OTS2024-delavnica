@@ -5,7 +5,11 @@ const router = express.Router();
 
 router.post('/employment', async (req, res) => {
     try {
-        return res.json({'employment': NaN})
+        const body = req.body
+        const inputs = createInputs(body)
+        console.log(inputs)
+        const prediction = await predictEmployment(inputs)
+        return res.json({'employment': prediction})
     } catch (err) {
         console.log('Employment error', err)
         return res.json({'employment': NaN})
@@ -14,7 +18,10 @@ router.post('/employment', async (req, res) => {
 
 router.post('/salary', async (req, res) => {
     try {
-        return res.json({'salary': NaN})
+        const body = req.body
+        const inputs = createInputs(body)
+        const prediction = await predictSalary(inputs)
+        return res.json({'salary': prediction})
     } catch (err) {
         console.log('Salary error', err)
         return res.json({'salary': NaN})

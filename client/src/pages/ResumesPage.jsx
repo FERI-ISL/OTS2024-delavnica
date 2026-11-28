@@ -5,12 +5,13 @@ import {useEffect, useState} from "react"
 import axios from "axios"
 
 
-const ResumesPage = () => {
+const ResumesPage = ({worker}) => {
     const [modalOpen, setModalOpen] = useState(false)
     const [modalData, setModalData] = useState(null)
     const [resumesData, setResumesData] = useState([])
 
     const handleInfoClick = async (rowData) => {
+        worker.postMessage(rowData.resume)
         setModalData('Generating summary...')
         setModalOpen(true)
     }
@@ -30,6 +31,11 @@ const ResumesPage = () => {
     }
 
     useEffect(() => {
+        if(worker) {
+            worker.onmessage = (e) => {
+                setModalData(e.data.output[0].summary_text)
+            }
+        }
         fetchResumesData()
     }, [])
 

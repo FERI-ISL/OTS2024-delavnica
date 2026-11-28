@@ -24,6 +24,15 @@ const ApplicationsPage = () => {
     const [computerSkills, setComputerSkills] = useState(0)
 
     const handleInfoClick = async (rowData) => {
+        const employmentPrediction = await axios.post(
+            'http://localhost:5555/predict/employment',
+            rowData)
+        const salaryPrediction = await axios.post(
+            'http://localhost:5555/predict/salary',
+            rowData
+        )
+        setEmploymentData(employmentPrediction.data.employment)
+        setSalaryData(salaryPrediction.data.salary)
         setModalOpen(true);
     };
 
